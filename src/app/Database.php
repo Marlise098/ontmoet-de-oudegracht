@@ -59,6 +59,15 @@ final class Database
         return self::$pdo;
     }
 
+    /** Korte omschrijving van de verbinding (zonder wachtwoord), voor foutmeldingen. */
+    public static function describe(): string
+    {
+        $c = self::$config;
+        return ($c['driver'] ?? 'mysql') === 'sqlite'
+            ? 'sqlite ' . ($c['path'] ?? '')
+            : sprintf('mysql://%s@%s:%s/%s', $c['user'] ?? '', $c['host'] ?? '', $c['port'] ?? '', $c['name'] ?? '');
+    }
+
     /** Voert een query uit met parameters en geeft het statement terug. */
     public static function run(string $sql, array $params = []): PDOStatement
     {

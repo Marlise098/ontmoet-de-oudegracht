@@ -45,6 +45,19 @@ set_exception_handler(static function (Throwable $e) use ($isDev): void {
         return;
     }
     $detail = $isDev ? '<pre>' . e($e->getMessage() . "\n" . $e->getTraceAsString()) . '</pre>' : '';
+    // Databaseverbinding mislukt? Dan een concrete tip tonen (zonder wachtwoorden)
+    $code = $e instanceof PDOException ? (int) ($e->errorInfo[1] ?? 0) : 0;
+    if ($e instanceof PDOException && preg_match('/\b(2002|2003|2005|2006|1045|1044|1698)\b/', $e->getMessage() . ' ' . $code, $m)) {
+        $tips = [
+            '1045' => 'De gebruikersnaam of het wachtwoord van de database klopt niet.',
+            '1044' => 'De databasegebruiker heeft geen toegang tot deze database.',
+            '1698' => 'De databasegebruiker mag niet inloggen met dit wachtwoord.',
+        ];
+        $tip = $tips[$m[1]] ?? 'De database is niet bereikbaar. Draait MySQL/MariaDB (Docker Desktop of XAMPP)?';
+        $detail = '<div style="background:#fbeceb;border-left:6px solid #c4281a;padding:1rem;margin:1rem 0">'
+            . '<strong>Geen verbinding met de database (fout ' . e($m[1]) . ').</strong><br>' . e($tip)
+            . '<br><small>Gebruikt: ' . e((string) (App\Database::describe())) . '</small></div>' . $detail;
+    }
     echo '<!doctype html><html lang="nl"><meta charset="utf-8"><title>Er ging iets mis</title>'
         . '<body style="font-family:Arial,sans-serif;padding:2rem;max-width:40rem">'
         . '<h1>Er ging iets mis</h1><p>Probeer het over een paar seconden opnieuw. '
