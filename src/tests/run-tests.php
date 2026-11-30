@@ -134,7 +134,7 @@ check('API bevat 8 plekken in NL en EN', count($json['locations'] ?? []) === 8 &
 check('API bevat de route van de boot', count($json['route'] ?? []) >= 2);
 $r = http('POST', "$base/api/content.php");
 check('API weigert POST (405)', $r['status'] === 405);
-$r = http('GET', "$base/media/oudegracht-film-v1.mp4");
+$r = http('GET', "$base/media.php?file=oudegracht-film-v1.mp4");
 check('Film is bereikbaar', $r['status'] === 200 || $r['status'] === 206);
 
 echo "\nCMS: inloggen en beveiliging\n";

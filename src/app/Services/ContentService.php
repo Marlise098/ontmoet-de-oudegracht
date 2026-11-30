@@ -59,7 +59,7 @@ final class ContentService
             'makers'      => $settings['makers'],
             'contact'     => $settings['contact'],
             'filmCredit'  => $settings['film_credit'],
-            'video'       => ['src' => $settings['video_url'], 'poster' => $settings['video_poster']],
+            'video'       => ['src' => media_url($settings['video_url']), 'poster' => media_url($settings['video_poster'])],
             'idleTimeout' => (int) $settings['idle_timeout'],
             'locations'   => $locations,
             'route'       => $route,

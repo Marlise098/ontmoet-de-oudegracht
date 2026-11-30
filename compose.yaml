@@ -5,7 +5,7 @@ services:
     ports:
       - "80:80"
     volumes:
-      - .:/var/www/html
+      - .:/var/www/html/oudegracht-app
     environment:
       APP_ENV: ${APP_ENV:-development}
       DB_HOST: db

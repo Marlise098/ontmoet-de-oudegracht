@@ -15,12 +15,12 @@ RUN { \
       echo 'expose_php = Off'; \
     } > /usr/local/etc/php/conf.d/oudegracht.ini
 
-WORKDIR /var/www/html
+WORKDIR /var/www/html/oudegracht-app
 
-COPY . /var/www/html
+COPY . /var/www/html/oudegracht-app
 COPY docker/000-default.conf /etc/apache2/sites-available/000-default.conf
 
-RUN mkdir -p /var/www/html/src/public/uploads \
-    && chown -R www-data:www-data /var/www/html/src/public/uploads
+RUN mkdir -p /var/www/html/oudegracht-app/src/public/uploads \
+    && chown -R www-data:www-data /var/www/html/oudegracht-app/src/public/uploads
 
 EXPOSE 80

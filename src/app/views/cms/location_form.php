@@ -90,7 +90,7 @@ $locationErrors = isset($_SESSION['old']['caption_nl']) ? [] : $errors;
         <h2><span class="step">3</span> Moment in de film</h2>
         <p class="hint">Speel de film af en druk op <strong>Gebruik dit moment</strong> zodra de boot bij deze plek is.</p>
         <div class="video-picker">
-            <video id="picker-video" src="<?= e(str_starts_with($videoUrl, '/') ? '..' . $videoUrl : $videoUrl) ?>" controls preload="metadata" playsinline></video>
+            <video id="picker-video" src="<?= e(media_url($videoUrl, '../')) ?>" controls preload="metadata" playsinline></video>
             <div class="video-picker-side">
                 <div class="field">
                     <label for="start_time">Starttijd (minuten:seconden)</label>

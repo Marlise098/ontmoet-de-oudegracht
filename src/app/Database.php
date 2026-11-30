@@ -32,12 +32,29 @@ final class Database
             PDO::ATTR_EMULATE_PREPARES   => false,
         ];
 
-        if (($c['driver'] ?? 'mysql') === 'sqlite') {
+        $driver = $c['driver'] ?? 'mysql';
+        if ($driver === 'sqlite') {
             self::$pdo = new PDO('sqlite:' . $c['path'], null, null, $options);
             self::$pdo->exec('PRAGMA foreign_keys = ON');
         } else {
-            $dsn = sprintf('mysql:host=%s;port=%s;dbname=%s;charset=utf8mb4', $c['host'], $c['port'], $c['name']);
-            self::$pdo = new PDO($dsn, $c['user'], $c['pass'], $options);
+            $server = sprintf('mysql:host=%s;port=%s;charset=utf8mb4', $c['host'], $c['port']);
+            try {
+                self::$pdo = new PDO($server . ';dbname=' . $c['name'], $c['user'], $c['pass'], $options);
+            } catch (\PDOException $e) {
+                // 1049 = database bestaat nog niet: automatisch aanmaken (bijv. in XAMPP)
+                if ((int) ($e->errorInfo[1] ?? 0) !== 1049 && !str_contains($e->getMessage(), '1049')) {
+                    throw $e;
+                }
+                $pdo = new PDO($server, $c['user'], $c['pass'], $options);
+                $name = str_replace('`', '', $c['name']);
+                $pdo->exec("CREATE DATABASE IF NOT EXISTS `$name` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+                $pdo->exec("USE `$name`");
+                self::$pdo = $pdo;
+            }
+        }
+        // Lege database? Dan tabellen en startinhoud automatisch klaarzetten.
+        if (!empty($c['auto_install'])) {
+            Installer::ensureInstalled(self::$pdo, $driver);
         }
         return self::$pdo;
     }

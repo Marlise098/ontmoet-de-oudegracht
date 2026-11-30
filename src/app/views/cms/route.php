@@ -27,7 +27,7 @@ $mapLocations = array_map(static fn ($l) => ['id' => (int) $l['id'], 'code' => $
     <?= Csrf::field() ?>
     <div class="route-editor">
         <div class="route-left">
-            <video id="picker-video" src="<?= e(str_starts_with($videoUrl, '/') ? '..' . $videoUrl : $videoUrl) ?>" controls preload="metadata" playsinline></video>
+            <video id="picker-video" src="<?= e(media_url($videoUrl, '../')) ?>" controls preload="metadata" playsinline></video>
             <ol class="route-steps">
                 <li>Spoel de film naar een moment, bijvoorbeeld als de boot onder een brug door vaart.</li>
                 <li>Druk op <strong>Nieuw routepunt</strong>: de tijd wordt overgenomen.</li>

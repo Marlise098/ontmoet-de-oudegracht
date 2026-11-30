@@ -17,12 +17,13 @@ $config = [
     ],
     'db' => [
         'driver'   => $env('DB_DRIVER', 'mysql'),       // 'mysql' of 'sqlite' (alleen voor tests)
-        'host'     => $env('DB_HOST', 'db'),
+        'host'     => $env('DB_HOST', 'localhost'),     // Docker zet hier 'db'; XAMPP/Herd: localhost
         'port'     => $env('DB_PORT', '3306'),
         'name'     => $env('DB_NAME', 'ontmoet'),
         'user'     => $env('DB_USER', 'root'),
-        'pass'     => $env('DB_PASS', 'root'),
+        'pass'     => getenv('DB_PASS') !== false ? (string) getenv('DB_PASS') : '',  // XAMPP: leeg wachtwoord
         'path'     => $env('DB_PATH', ''),              // pad naar sqlite-bestand
+        'auto_install' => $env('DB_AUTO_INSTALL', '1') === '1', // lege database automatisch vullen
     ],
     'uploads' => [
         'dir'       => __DIR__ . '/../public/uploads',

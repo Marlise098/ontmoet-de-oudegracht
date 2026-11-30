@@ -31,7 +31,7 @@ final class SettingRepository
         'contact'        => ['label' => 'Contactgegevens', 'type' => 'text', 'group' => 'Colofon'],
         'film_credit'    => ['label' => 'Bronvermelding van de film', 'type' => 'text', 'group' => 'Film'],
         'video_url'      => ['label' => 'Adres van het filmbestand', 'type' => 'url', 'group' => 'Film', 'required' => true,
-                             'help' => 'Standaard: /media/oudegracht-film-v1.mp4'],
+                             'help' => 'Standaard: media.php?file=oudegracht-film-v1.mp4 (de film in de map website.prototype/media)'],
         'video_poster'   => ['label' => 'Stilstaand beeld voordat de film start', 'type' => 'url', 'group' => 'Film'],
         'idle_timeout'   => ['label' => 'Na hoeveel seconden zonder aanraking terug naar de wachtstand', 'type' => 'number', 'group' => 'Digibord',
                              'help' => 'Bijvoorbeeld 180 (= 3 minuten). Vul 0 in om dit uit te zetten.'],
@@ -75,7 +75,7 @@ final class SettingRepository
                 $errors[$key] = 'Dit veld is verplicht.';
             }
             if ($field['type'] === 'url' && $value !== '' && !is_safe_url($value)) {
-                $errors[$key] = 'Vul een geldig adres in (begint met / of https://).';
+                $errors[$key] = 'Vul een geldig adres in, bijvoorbeeld media.php?file=film.mp4 of https://…';
             }
             if ($field['type'] === 'number' && ($value === '' || !ctype_digit($value) || (int) $value > 3600)) {
                 $errors[$key] = 'Vul een heel getal in tussen 0 en 3600.';

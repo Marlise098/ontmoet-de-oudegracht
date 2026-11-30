@@ -41,12 +41,13 @@ if errorlevel 1 (
 echo.
 echo  Wachten tot de website klaar is...
 timeout /t 8 /nobreak >nul
-start "" http://localhost/
+start "" http://localhost/oudegracht-app/
 
 echo.
 echo  Klaar!
-echo    App:        http://localhost/
-echo    CMS:        http://localhost/cms/     (eerste keer: beheer / Oudegracht900!)
+echo    Mappen:     http://localhost/   (klik op oudegracht-app)
+echo    App:        http://localhost/oudegracht-app/
+echo    CMS:        http://localhost/oudegracht-app/src/public/cms/   (eerste keer: beheer / Oudegracht900!)
 echo    phpMyAdmin: http://localhost:8081/
 echo.
 echo  Stoppen: dubbelklik op stop.bat

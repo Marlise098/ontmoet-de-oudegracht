@@ -14,5 +14,5 @@ if /i not "%ok%"=="JA" (
 docker compose down -v
 docker compose up --build -d
 echo.
-echo Database is opnieuw gevuld. Open http://localhost/
+echo Database is opnieuw gevuld. Open http://localhost/oudegracht-app/
 pause

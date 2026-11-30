@@ -82,8 +82,25 @@ function is_safe_url(string $url): bool
     if (str_starts_with($url, '/') && !str_starts_with($url, '//')) {
         return true;
     }
-    if (str_starts_with($url, 'uploads/')) {
+    // Relatief pad binnen de site, zoals uploads/2026/foto.jpg of media.php?file=film.mp4
+    if (preg_match('#^[A-Za-z0-9_\-][A-Za-z0-9_.\-/]*(\?[A-Za-z0-9_=.\-&%]*)?$#', $url) && !str_contains($url, '..')) {
         return true;
     }
     return (bool) filter_var($url, FILTER_VALIDATE_URL) && preg_match('#^https?://#i', $url);
+}
+
+/**
+ * Adres van de film of een ander mediabestand, zodat het overal werkt
+ * (ook als de website in een submap staat, zoals http://localhost/Website/).
+ * "/media/film.mp4" wordt "media.php?file=film.mp4". Relatieve adressen krijgen $prefix ervoor.
+ */
+function media_url(string $url, string $prefix = ''): string
+{
+    if (preg_match('#^/media/([^/?]+)$#', $url, $m)) {
+        $url = 'media.php?file=' . rawurlencode($m[1]);
+    }
+    if ($url !== '' && !preg_match('#^(https?:)?//#i', $url) && !str_starts_with($url, '/')) {
+        return $prefix . $url;
+    }
+    return $url;
 }

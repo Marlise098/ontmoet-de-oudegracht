@@ -40,41 +40,46 @@ Medewerkers beheren alle inhoud zelf via een eenvoudig CMS.
   - de sessie verloopt na 2 uur zonder activiteit
   - geüploade bestanden worden gecontroleerd en er worden geen scripts uitgevoerd in de uploadmap
 
-## Starten met Docker
+## Openen
 
-**Snelste manier (Windows):** start Docker Desktop en dubbelklik op **`start.bat`**.
-Het script haalt de nieuwste versie op, start de website en opent hem in je browser.
-De website start daarna voortaan **automatisch** mee zodra Docker Desktop draait (zet in Docker Desktop *Settings → General → Start Docker Desktop when you sign in* aan), dan staat hij altijd klaar op http://localhost/.
-Met `stop.bat` stop je de website. Met `reset-database.bat` zet je de database terug naar de startinhoud.
+De website werkt als een gewone map op `localhost`: open **http://localhost/** en klik op de map van de website.
+De database maakt zichzelf aan en vult zichzelf de eerste keer automatisch (plekken, teksten, foto's).
 
-Of via de terminal:
+### Met Docker (aanbevolen)
 
-```bash
-docker compose up --build
-```
+1. Start Docker Desktop.
+2. Eenmalig, in de map van de repo: `docker compose up --build -d` (of dubbelklik op `start.bat`).
+3. Open **http://localhost/** → klik op **oudegracht-app**.
+
+De containers starten daarna vanzelf mee met Docker Desktop (zet in Docker Desktop *Settings → General →
+Start Docker Desktop when you sign in* aan). Je hoeft dus niets meer te starten: gewoon `localhost` openen.
 
 | Wat | Adres |
 |---|---|
-| Bezoekers-app | http://localhost/ |
-| CMS | http://localhost/cms/ |
+| Mappenoverzicht | http://localhost/ |
+| Bezoekers-app | http://localhost/oudegracht-app/ |
+| CMS | http://localhost/oudegracht-app/src/public/cms/ |
 | phpMyAdmin | http://localhost:8081/ |
-| Oud prototype | http://localhost/prototype/Open-website.html |
+| Oud prototype | http://localhost/oudegracht-app/website.prototype/Open-website.html |
 
-De database wordt bij de **eerste** start automatisch gevuld met alle plekken, teksten en foto's uit het bronmateriaal
-(`src/database/01_schema.sql` en `02_seed.sql`).
+> Had je de website al eens met een oudere versie in Docker gestart? Dubbelklik dan één keer op
+> `reset-database.bat` (of `docker compose down -v` en weer `up`).
 
-> Heb je de database al eerder gestart met een oudere versie? Gooi dan eerst de oude database weg:
-> `docker compose down -v`, en start daarna opnieuw.
+### Met XAMPP
+
+Zet (of clone) de repo in `C:\xampp\htdocs\oudegracht-app`, start Apache en MySQL in het XAMPP-controlepaneel
+en open **http://localhost/** → **oudegracht-app**. De database `ontmoet` wordt automatisch aangemaakt
+(standaard XAMPP-login: gebruiker `root`, geen wachtwoord). Andere databasegegevens? Kopieer
+`src/app/config.local.example.php` naar `config.local.php` en vul ze in.
 
 **Eerste keer inloggen in het CMS:** gebruikersnaam `beheer`, wachtwoord `Oudegracht900!`.
-Daarna vraagt het CMS je meteen om een eigen wachtwoord te kiezen.
+Daarna vraagt het CMS je meteen een eigen wachtwoord te kiezen.
 
-## Starten zonder Docker (snel bekijken)
+### Zonder Docker of XAMPP (snel bekijken)
 
-Hiervoor heb je alleen PHP 8.2 of hoger nodig. Er wordt dan een SQLite-testdatabase gebruikt:
+Alleen PHP 8.2+ nodig (bijv. via Herd), met een SQLite-testdatabase:
 
 ```bash
-php src/tests/sqlite-setup.php /tmp/oudegracht.sqlite
 DB_DRIVER=sqlite DB_PATH=/tmp/oudegracht.sqlite APP_ENV=development php -S localhost:8000 -t src/public src/public/router.php
 ```
 
@@ -105,6 +110,7 @@ Zie [docs/testrapport.md](docs/testrapport.md).
 │   ├── database/                       Schema en startinhoud (MySQL/MariaDB)
 │   ├── public/                         Webroot
 │   │   ├── index.php                   Bezoekers-app
+│   │   ├── media.php                   Serveert de film (met doorspoelen)
 │   │   ├── api/content.php             JSON-API met alle inhoud
 │   │   ├── cms/index.php               CMS
 │   │   ├── assets/                     CSS, JavaScript, logo
