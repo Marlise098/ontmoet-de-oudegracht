@@ -4,3 +4,6 @@ src/public/uploads/*
 
 # Lokale testdatabases
 *.sqlite
+
+# Wachtwoorden van de hostingserver
+src/app/config.local.php

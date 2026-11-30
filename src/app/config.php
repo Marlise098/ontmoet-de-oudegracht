@@ -10,7 +10,7 @@ $env = static function (string $key, string $default = ''): string {
     return ($value === false || $value === '') ? $default : $value;
 };
 
-return [
+$config = [
     'app' => [
         'env'      => $env('APP_ENV', 'production'),   // 'development' toont foutmeldingen
         'timezone' => 'Europe/Amsterdam',
@@ -40,3 +40,12 @@ return [
         'session_name'       => 'oudegracht_cms',
     ],
 ];
+
+// Op een gewone hostingserver (zonder Docker) zet je de databasegegevens in
+// app/config.local.php. Zie config.local.example.php. Dit bestand staat niet in git.
+$local = __DIR__ . '/config.local.php';
+if (is_file($local)) {
+    $config = array_replace_recursive($config, require $local);
+}
+
+return $config;
