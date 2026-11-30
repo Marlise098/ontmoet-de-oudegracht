@@ -13,11 +13,32 @@ final class Database
 {
     private static array $config = [];
     private static ?PDO $pdo = null;
+    private static string $driver = '';
 
     public static function configure(array $config): void
     {
         self::$config = $config;
         self::$pdo = null;
+    }
+
+    /** Verbindt met MySQL/MariaDB; maakt de database aan als die nog niet bestaat. */
+    private static function connectMysql(array $c, array $options): PDO
+    {
+        $server = sprintf('mysql:host=%s;port=%s;charset=utf8mb4', $c['host'], $c['port']);
+        try {
+            $options[PDO::ATTR_TIMEOUT] = 3; // niet lang wachten als MySQL er niet is
+            return new PDO($server . ';dbname=' . $c['name'], $c['user'], $c['pass'], $options);
+        } catch (\PDOException $e) {
+            // 1049 = database bestaat nog niet: automatisch aanmaken (bijv. in XAMPP)
+            if ((int) ($e->errorInfo[1] ?? 0) !== 1049 && !str_contains($e->getMessage(), '1049')) {
+                throw $e;
+            }
+            $pdo = new PDO($server, $c['user'], $c['pass'], $options);
+            $name = str_replace('`', '', $c['name']);
+            $pdo->exec("CREATE DATABASE IF NOT EXISTS `$name` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+            $pdo->exec("USE `$name`");
+            return $pdo;
+        }
     }
 
     public static function pdo(): PDO
@@ -32,26 +53,31 @@ final class Database
             PDO::ATTR_EMULATE_PREPARES   => false,
         ];
 
-        $driver = $c['driver'] ?? 'mysql';
-        if ($driver === 'sqlite') {
-            self::$pdo = new PDO('sqlite:' . $c['path'], null, null, $options);
-            self::$pdo->exec('PRAGMA foreign_keys = ON');
-        } else {
-            $server = sprintf('mysql:host=%s;port=%s;charset=utf8mb4', $c['host'], $c['port']);
+        $driver = $c['driver'] ?? 'auto';
+        if ($driver === 'auto') {
             try {
-                self::$pdo = new PDO($server . ';dbname=' . $c['name'], $c['user'], $c['pass'], $options);
+                self::$pdo = self::connectMysql($c, $options);
+                $driver = 'mysql';
             } catch (\PDOException $e) {
-                // 1049 = database bestaat nog niet: automatisch aanmaken (bijv. in XAMPP)
-                if ((int) ($e->errorInfo[1] ?? 0) !== 1049 && !str_contains($e->getMessage(), '1049')) {
+                // Geen MySQL bereikbaar (2002/2003) en geen eigen instellingen? Dan de ingebouwde database.
+                if (!preg_match('/\b(2002|2003|2005|2006)\b/', $e->getMessage() . ' ' . ($e->errorInfo[1] ?? ''))
+                    || !in_array('sqlite', PDO::getAvailableDrivers(), true)) {
                     throw $e;
                 }
-                $pdo = new PDO($server, $c['user'], $c['pass'], $options);
-                $name = str_replace('`', '', $c['name']);
-                $pdo->exec("CREATE DATABASE IF NOT EXISTS `$name` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
-                $pdo->exec("USE `$name`");
-                self::$pdo = $pdo;
+                $driver = 'sqlite';
             }
+        } elseif ($driver === 'mysql') {
+            self::$pdo = self::connectMysql($c, $options);
         }
+        if ($driver === 'sqlite') {
+            $dir = dirname($c['path']);
+            if (!is_dir($dir)) {
+                @mkdir($dir, 0775, true);
+            }
+            self::$pdo = new PDO('sqlite:' . $c['path'], null, null, $options);
+            self::$pdo->exec('PRAGMA foreign_keys = ON');
+        }
+        self::$driver = $driver;
         // Lege database? Dan tabellen en startinhoud automatisch klaarzetten.
         if (!empty($c['auto_install'])) {
             Installer::ensureInstalled(self::$pdo, $driver);
@@ -63,7 +89,7 @@ final class Database
     public static function describe(): string
     {
         $c = self::$config;
-        return ($c['driver'] ?? 'mysql') === 'sqlite'
+        return (self::$driver ?: ($c['driver'] ?? 'mysql')) === 'sqlite'
             ? 'sqlite ' . ($c['path'] ?? '')
             : sprintf('mysql://%s@%s:%s/%s', $c['user'] ?? '', $c['host'] ?? '', $c['port'] ?? '', $c['name'] ?? '');
     }

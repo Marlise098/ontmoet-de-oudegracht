@@ -69,6 +69,13 @@ Start Docker Desktop when you sign in* aan). Je hoeft dus niets meer te starten:
 > Had je de website al eens met een oudere versie in Docker gestart? Dubbelklik dan één keer op
 > `reset-database.bat` (of `docker compose down -v` en weer `up`).
 
+### In je eigen omgeving (XAMPP, Herd, eigen Docker-container)
+
+Zet de map in de webroot van je eigen omgeving en open **http://localhost/** → klik op de map.
+Vindt de website geen MySQL, dan gebruikt hij automatisch een **ingebouwde database** (SQLite in `src/data/`),
+die zichzelf vult met alle startinhoud. Er hoeft dus niets ingesteld te worden.
+Let op: elke omgeving heeft dan zijn eigen database.
+
 ### Met XAMPP
 
 Zet (of clone) de repo in `C:\xampp\htdocs\oudegracht-app`, start Apache en MySQL in het XAMPP-controlepaneel

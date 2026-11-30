@@ -16,13 +16,15 @@ $config = [
         'timezone' => 'Europe/Amsterdam',
     ],
     'db' => [
-        'driver'   => $env('DB_DRIVER', 'mysql'),       // 'mysql' of 'sqlite' (alleen voor tests)
+        // 'auto'  = MySQL proberen; is die niet bereikbaar, dan de ingebouwde SQLite-database
+        // 'mysql' = altijd MySQL/MariaDB   'sqlite' = altijd SQLite
+        'driver'   => $env('DB_DRIVER', 'auto'),
         'host'     => $env('DB_HOST', 'localhost'),     // Docker zet hier 'db'; XAMPP/Herd: localhost
         'port'     => $env('DB_PORT', '3306'),
         'name'     => $env('DB_NAME', 'ontmoet'),
         'user'     => $env('DB_USER', 'root'),
         'pass'     => getenv('DB_PASS') !== false ? (string) getenv('DB_PASS') : '',  // XAMPP: leeg wachtwoord
-        'path'     => $env('DB_PATH', ''),              // pad naar sqlite-bestand
+        'path'     => $env('DB_PATH', __DIR__ . '/../data/oudegracht.sqlite'), // ingebouwde database
         'auto_install' => $env('DB_AUTO_INSTALL', '1') === '1', // lege database automatisch vullen
     ],
     'uploads' => [

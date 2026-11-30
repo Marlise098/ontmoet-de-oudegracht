@@ -10,3 +10,6 @@ src/app/config.local.php
 
 # Lokale Docker-instellingen
 .env
+
+# Ingebouwde database
+src/data/*.sqlite
