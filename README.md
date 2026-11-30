@@ -62,6 +62,10 @@ Start Docker Desktop when you sign in* aan). Je hoeft dus niets meer te starten:
 | phpMyAdmin | http://localhost:8081/ |
 | Oud prototype | http://localhost/oudegracht-app/website.prototype/Open-website.html |
 
+> **Poort 80 al bezet** door een andere container (foutmelding *port is already allocated*)?
+> Kopieer `.env.example` naar `.env` en start opnieuw met `docker compose up -d`.
+> De website staat dan op http://localhost:8080/.
+
 > Had je de website al eens met een oudere versie in Docker gestart? Dubbelklik dan één keer op
 > `reset-database.bat` (of `docker compose down -v` en weer `up`).
 

@@ -7,3 +7,6 @@ src/public/uploads/*
 
 # Wachtwoorden van de hostingserver
 src/app/config.local.php
+
+# Lokale Docker-instellingen
+.env

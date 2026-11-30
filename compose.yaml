@@ -1,9 +1,12 @@
+# Projectnaam: zo zijn de containers in Docker Desktop herkenbaar als 'oudegracht'
+name: oudegracht
+
 services:
   web:
     build: .
     restart: unless-stopped   # start automatisch mee met Docker Desktop
     ports:
-      - "80:80"
+      - "${WEB_PORT:-80}:80"     # andere poort nodig? zet WEB_PORT=8080 in een .env-bestand
     volumes:
       - .:/var/www/html/oudegracht-app
     environment:
@@ -43,7 +46,7 @@ services:
       PMA_HOST: db
       PMA_PORT: 3306
     ports:
-      - "8081:80"
+      - "${PMA_PORT:-8081}:80"
 
 volumes:
   database:
