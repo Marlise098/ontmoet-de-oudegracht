@@ -44,6 +44,7 @@ Medewerkers beheren alle inhoud zelf via een eenvoudig CMS.
 
 **Snelste manier (Windows):** start Docker Desktop en dubbelklik op **`start.bat`**.
 Het script haalt de nieuwste versie op, start de website en opent hem in je browser.
+De website start daarna voortaan **automatisch** mee zodra Docker Desktop draait (zet in Docker Desktop *Settings → General → Start Docker Desktop when you sign in* aan), dan staat hij altijd klaar op http://localhost/.
 Met `stop.bat` stop je de website. Met `reset-database.bat` zet je de database terug naar de startinhoud.
 
 Of via de terminal:

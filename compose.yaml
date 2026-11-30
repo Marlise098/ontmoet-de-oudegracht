@@ -1,6 +1,7 @@
 services:
   web:
     build: .
+    restart: unless-stopped   # start automatisch mee met Docker Desktop
     ports:
       - "80:80"
     volumes:
@@ -17,6 +18,7 @@ services:
 
   db:
     image: mariadb:11
+    restart: unless-stopped
     environment:
       MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root}
       MARIADB_ROOT_HOST: "%"
@@ -33,6 +35,7 @@ services:
 
   phpmyadmin:
     image: phpmyadmin:5.2-apache
+    restart: unless-stopped
     depends_on:
       db:
         condition: service_healthy
