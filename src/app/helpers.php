@@ -92,12 +92,13 @@ function is_safe_url(string $url): bool
 /**
  * Adres van de film of een ander mediabestand, zodat het overal werkt
  * (ook als de website in een submap staat, zoals http://localhost/Website/).
- * "/media/film.mp4" wordt "media.php?file=film.mp4". Relatieve adressen krijgen $prefix ervoor.
+ * "/media/film.mp4" wordt "media/film.mp4". Relatieve adressen krijgen $prefix ervoor.
  */
 function media_url(string $url, string $prefix = ''): string
 {
-    if (preg_match('#^/media/([^/?]+)$#', $url, $m)) {
-        $url = 'media.php?file=' . rawurlencode($m[1]);
+    // Oude adressen (/media/x of media.php?file=x) omzetten naar media/x
+    if (preg_match('#^/media/([^/?]+)$#', $url, $m) || preg_match('#^media\.php\?file=([^&]+)$#', $url, $m)) {
+        $url = 'media/' . rawurlencode(rawurldecode($m[1]));
     }
     if ($url !== '' && !preg_match('#^(https?:)?//#i', $url) && !str_starts_with($url, '/')) {
         return $prefix . $url;

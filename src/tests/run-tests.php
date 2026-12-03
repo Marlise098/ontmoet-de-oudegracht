@@ -50,6 +50,10 @@ check('e() maakt HTML onschadelijk', e('<script>"x"</script>') === '&lt;script&g
 check('is_safe_url accepteert https', is_safe_url('https://hetutrechtsarchief.nl/beeld/1'));
 check('is_safe_url weigert javascript:', !is_safe_url('javascript:alert(1)'));
 check('is_safe_url weigert //andere-site', !is_safe_url('//evil.example/x.jpg'));
+check('media_url zet /media/film.mp4 om naar media/film.mp4', media_url('/media/film.mp4') === 'media/film.mp4');
+check('media_url zet media.php?file=film.mp4 om naar media/film.mp4', media_url('media.php?file=film.mp4') === 'media/film.mp4');
+check('media_url laat externe links staan', media_url('https://x.nl/f.mp4') === 'https://x.nl/f.mp4');
+check('media_url zet ../ voor relatieve adressen in het CMS', media_url('media/film.mp4', '../') === '../media/film.mp4');
 
 echo "\nValidatie\n";
 [, $err] = LocationRepository::validate([]);
@@ -134,7 +138,8 @@ check('API bevat 8 plekken in NL en EN', count($json['locations'] ?? []) === 8 &
 check('API bevat de route van de boot', count($json['route'] ?? []) >= 2);
 $r = http('POST', "$base/api/content.php");
 check('API weigert POST (405)', $r['status'] === 405);
-$r = http('GET', "$base/media.php?file=oudegracht-film-v1.mp4");
+$r = http('GET', "$base/media/oudegracht-film-v1.mp4");
+check('Oud filmadres (media.php) werkt nog', in_array(http('GET', "$base/media.php?file=oudegracht-film-v1.mp4")['status'], [200, 206], true));
 check('Film is bereikbaar', $r['status'] === 200 || $r['status'] === 206);
 
 echo "\nCMS: inloggen en beveiliging\n";

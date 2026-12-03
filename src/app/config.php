@@ -26,6 +26,8 @@ $config = [
         'pass'     => getenv('DB_PASS') !== false ? (string) getenv('DB_PASS') : '',  // XAMPP: leeg wachtwoord
         'path'     => $env('DB_PATH', __DIR__ . '/../data/oudegracht.sqlite'), // ingebouwde database
         'auto_install' => $env('DB_AUTO_INSTALL', '1') === '1', // lege database automatisch vullen
+        // Zijn er geen eigen databasegegevens ingesteld? Dan mag de app terugvallen op SQLite.
+        'explicit' => getenv('DB_HOST') !== false,
     ],
     'uploads' => [
         'dir'       => __DIR__ . '/../public/uploads',
@@ -48,7 +50,11 @@ $config = [
 // app/config.local.php. Zie config.local.example.php. Dit bestand staat niet in git.
 $local = __DIR__ . '/config.local.php';
 if (is_file($local)) {
-    $config = array_replace_recursive($config, require $local);
+    $localConfig = require $local;
+    $config = array_replace_recursive($config, $localConfig);
+    if (isset($localConfig['db'])) {
+        $config['db']['explicit'] = true;
+    }
 }
 
 return $config;

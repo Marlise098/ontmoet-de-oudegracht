@@ -58,9 +58,8 @@ Start Docker Desktop when you sign in* aan). Je hoeft dus niets meer te starten:
 |---|---|
 | Mappenoverzicht | http://localhost/ |
 | Bezoekers-app | http://localhost/oudegracht-app/ |
-| CMS | http://localhost/oudegracht-app/src/public/cms/ |
+| CMS | http://localhost/oudegracht-app/cms/ |
 | phpMyAdmin | http://localhost:8081/ |
-| Oud prototype | http://localhost/oudegracht-app/website.prototype/Open-website.html |
 
 > **Poort 80 al bezet** door een andere container (foutmelding *port is already allocated*)?
 > Kopieer `.env.example` naar `.env` en start opnieuw met `docker compose up -d`.
@@ -94,6 +93,19 @@ Alleen PHP 8.2+ nodig (bijv. via Herd), met een SQLite-testdatabase:
 DB_DRIVER=sqlite DB_PATH=/tmp/oudegracht.sqlite APP_ENV=development php -S localhost:8000 -t src/public src/public/router.php
 ```
 
+## Online zetten (hosting)
+
+1. Upload **alle bestanden en mappen van de repository** (behalve `.git`) met FileZilla naar `public_html`
+   (of `www`/`httpdocs`) van je hosting. Vergeet het verborgen bestand **`.htaccess`** niet
+   (FileZilla: *Server → Verborgen bestanden tonen afdwingen*).
+2. Klaar: de website staat op **https://jouwdomein.nl/** en het CMS op **https://jouwdomein.nl/cms/**.
+   De `.htaccess` stuurt alles door naar `src/public`, zodat de code en de database-scripts niet bereikbaar zijn.
+3. Database: zonder instellingen gebruikt de site de ingebouwde database (SQLite, in `src/data/`).
+   Wil je MySQL van je hosting gebruiken? Kopieer `src/app/config.local.example.php` naar
+   `config.local.php`, vul de gegevens in en upload hem. De tabellen worden automatisch aangemaakt.
+4. Zorg dat de mappen `src/data` en `src/public/uploads` schrijfbaar zijn (rechten **755**, of 775 als dat niet werkt).
+5. Log in op het CMS met `beheer` / `Oudegracht900!` en kies meteen een sterk eigen wachtwoord.
+
 ## Tests
 
 ```bash
@@ -121,13 +133,13 @@ Zie [docs/testrapport.md](docs/testrapport.md).
 │   ├── database/                       Schema en startinhoud (MySQL/MariaDB)
 │   ├── public/                         Webroot
 │   │   ├── index.php                   Bezoekers-app
-│   │   ├── media.php                   Serveert de film (met doorspoelen)
+│   │   ├── media/                      De film uit 1929 en het stilstaande beeld
+│   │   ├── media.php                   Oud filmadres (blijft werken)
 │   │   ├── api/content.php             JSON-API met alle inhoud
 │   │   ├── cms/index.php               CMS
 │   │   ├── assets/                     CSS, JavaScript, logo
 │   │   └── uploads/                    Geüploade foto's
 │   └── tests/                          Automatische tests
-└── website.prototype/                  Eerder prototype + de film (media/)
 ```
 
 ## Gebruikte technieken

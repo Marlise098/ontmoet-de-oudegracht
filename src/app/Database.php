@@ -59,9 +59,10 @@ final class Database
                 self::$pdo = self::connectMysql($c, $options);
                 $driver = 'mysql';
             } catch (\PDOException $e) {
-                // Geen MySQL bereikbaar (2002/2003) en geen eigen instellingen? Dan de ingebouwde database.
-                if (!preg_match('/\b(2002|2003|2005|2006)\b/', $e->getMessage() . ' ' . ($e->errorInfo[1] ?? ''))
-                    || !in_array('sqlite', PDO::getAvailableDrivers(), true)) {
+                // Geen MySQL bereikbaar, of geen eigen databasegegevens ingesteld (bijv. op een
+                // hostingserver waar root niet mag inloggen)? Dan de ingebouwde database.
+                $unreachable = (bool) preg_match('/\b(2002|2003|2005|2006)\b/', $e->getMessage() . ' ' . ($e->errorInfo[1] ?? ''));
+                if ((!$unreachable && !empty($c['explicit'])) || !in_array('sqlite', PDO::getAvailableDrivers(), true)) {
                     throw $e;
                 }
                 $driver = 'sqlite';

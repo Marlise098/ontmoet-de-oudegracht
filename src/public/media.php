@@ -1,6 +1,7 @@
 <?php
 /**
- * Serveert de film en het stilstaande beeld uit website.prototype/media.
+ * Serveert de film en het stilstaande beeld uit de map media/ (naast dit bestand).
+ * Oud adres media.php?file=... blijft zo werken; nieuw is gewoon media/<bestand>.
  * Werkt in elke opzet (Docker, XAMPP, Herd, submap), met ondersteuning voor
  * doorspoelen (HTTP Range).
  *
@@ -12,7 +13,7 @@ $types = ['mp4' => 'video/mp4', 'webm' => 'video/webm', 'jpg' => 'image/jpeg', '
 
 $name = basename((string) ($_GET['file'] ?? ''));          // geen mappen, alleen een bestandsnaam
 $ext = strtolower(pathinfo($name, PATHINFO_EXTENSION));
-$dir = realpath(__DIR__ . '/../../website.prototype/media');
+$dir = realpath(__DIR__ . '/media');
 $file = $dir ? realpath($dir . '/' . $name) : false;
 
 if ($name === '' || !isset($types[$ext]) || !$file || !str_starts_with($file, $dir . DIRECTORY_SEPARATOR) || !is_file($file)) {
