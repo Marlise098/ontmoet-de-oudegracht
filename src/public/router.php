@@ -9,9 +9,9 @@ declare(strict_types=1);
 
 $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
 
-// /media/... komt uit de map website.prototype/media (net als de Alias in Apache)
+// /media/... met ondersteuning voor doorspoelen (de ingebouwde server kan geen Range)
 if (str_starts_with($path, '/media/')) {
-    $file = realpath(__DIR__ . '/../../website.prototype/media/' . basename($path));
+    $file = realpath(__DIR__ . '/media/' . basename($path));
     if ($file && is_file($file)) {
         $types = ['mp4' => 'video/mp4', 'jpg' => 'image/jpeg', 'jpeg' => 'image/jpeg', 'png' => 'image/png'];
         $type = $types[strtolower(pathinfo($file, PATHINFO_EXTENSION))] ?? 'application/octet-stream';

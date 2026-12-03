@@ -190,6 +190,6 @@ INSERT INTO settings (setting_key, value) VALUES
 ('makers', 'M & A Studio — studenten Webdevelopment'),
 ('contact', 'Het Utrechts Archief · Hamburgerstraat 28, Utrecht · hetutrechtsarchief.nl'),
 ('film_credit', 'Filmopname Oudegracht, 1929 — collectie Het Utrechts Archief'),
-('video_url', 'media.php?file=oudegracht-film-v1.mp4'),
-('video_poster', 'media.php?file=oudegracht-poster-v1.jpg'),
+('video_url', 'media/oudegracht-film-v1.mp4'),
+('video_poster', 'media/oudegracht-poster-v1.jpg'),
 ('idle_timeout', '180');

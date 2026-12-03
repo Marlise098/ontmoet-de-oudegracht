@@ -1,0 +1,27 @@
+# ======================================================================
+#  Ontmoet de Oudegracht — nette adressen
+#
+#  De website staat in src/public, maar opent gewoon op het hoofdadres:
+#    https://jouwdomein.nl/        -> de app
+#    https://jouwdomein.nl/cms/    -> het CMS
+#  Werkt ook in een submap, zoals http://localhost/oudegracht-app/
+#  Alle andere mappen (code, database, documentatie) zijn zo niet bereikbaar.
+# ======================================================================
+
+DirectoryIndex index.php index.html
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # /cms zonder slash -> /cms/
+    RewriteRule ^cms$ cms/ [R=301,L]
+
+    # Alles naar src/public (behalve wat daar al naartoe wijst)
+    RewriteCond %{REQUEST_URI} !/src/public/
+    RewriteRule ^(.*)$ src/public/$1 [L]
+</IfModule>
+
+# Gevoelige bestanden nooit tonen
+<FilesMatch "^(\.env.*|\.git.*|compose\.yaml|Dockerfile|.*\.(md|sql|bat|sqlite))$">
+    Require all denied
+</FilesMatch>

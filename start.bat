@@ -47,7 +47,7 @@ echo.
 echo  Klaar!
 echo    Mappen:     http://localhost/   (klik op oudegracht-app)
 echo    App:        http://localhost/oudegracht-app/
-echo    CMS:        http://localhost/oudegracht-app/src/public/cms/   (eerste keer: beheer / Oudegracht900!)
+echo    CMS:        http://localhost/oudegracht-app/cms/   (eerste keer: beheer / Oudegracht900!)
 echo    phpMyAdmin: http://localhost:8081/
 echo.
 echo  Stoppen: dubbelklik op stop.bat
