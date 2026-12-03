@@ -35,9 +35,8 @@ $t = $content['texts'];
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 15.5a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm1.3-5.2c-.6.4-.8.6-.8 1.2v.3h-2v-.4c0-1.3.6-1.9 1.4-2.4.6-.4 1-.7 1-1.3 0-.6-.5-1.1-1.3-1.1-.8 0-1.4.5-1.5 1.3l-2-.3C8.4 7.9 9.9 6.8 12 6.8c2 0 3.4 1.2 3.4 2.9 0 1.3-.8 2-2.1 2.6Z"/></svg>
             <span data-i18n="help">Uitleg</span>
         </button>
-        <button type="button" class="pill-btn" data-open="colofon">
+        <button type="button" class="pill-btn pill-btn-icon" data-open="colofon" aria-label="Colofon" data-i18n-label="colofon">
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 15h-2v-6h2v6Zm-1-8a1.25 1.25 0 1 1 0-2.5A1.25 1.25 0 0 1 12 9Z"/></svg>
-            <span data-i18n="colofon">Colofon</span>
         </button>
     </nav>
 </header>

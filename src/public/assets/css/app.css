@@ -153,6 +153,8 @@ svg { fill: currentColor; }
   font-weight: 700;
 }
 .pill-btn svg { width: 24px; height: 24px; }
+.pill-btn-icon { width: 52px; padding: 0; justify-content: center; }
+.pill-btn-icon svg { width: 28px; height: 28px; }
 .pill-btn:hover { background: var(--hua-paars); color: var(--wit); }
 
 /* ---------- Indeling ---------- */
