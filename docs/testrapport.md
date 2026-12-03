@@ -1,6 +1,6 @@
 # Testrapport — Ontmoet de Oudegracht
 
-**Versie:** november 2026 · **Testomgeving:** PHP 8.3, SQLite-testdatabase, Google Chrome (headless) · **Team:** M & A Studio
+**Versie:** 3 december 2026 · **Testomgeving:** PHP 8.2 (XAMPP), SQLite-testdatabase, Google Chrome (headless) · **Team:** M & A Studio
 
 ## 1. Testplan
 
@@ -21,9 +21,11 @@ DB_DRIVER=sqlite DB_PATH=/tmp/og-test.sqlite php -S 127.0.0.1:8099 -t src/public
 DB_DRIVER=sqlite DB_PATH=/tmp/og-test.sqlite php src/tests/run-tests.php http://127.0.0.1:8099
 ```
 
+In XAMPP op Windows gebruik je `C:/xampp/php/php.exe` in plaats van `php`.
+
 ## 2. Resultaten automatische tests
 
-**69 van 69 tests geslaagd.**
+**74 van 74 tests geslaagd** (laatste run: 3 december 2026). Sinds de vorige versie van dit rapport zijn er 5 tests bijgekomen voor de filmadressen.
 
 ```
 Hulpfuncties
@@ -37,6 +39,10 @@ Hulpfuncties
   ✓ is_safe_url accepteert https
   ✓ is_safe_url weigert javascript:
   ✓ is_safe_url weigert //andere-site
+  ✓ media_url zet /media/film.mp4 om naar media/film.mp4
+  ✓ media_url zet media.php?file=film.mp4 om naar media/film.mp4
+  ✓ media_url laat externe links staan
+  ✓ media_url zet ../ voor relatieve adressen in het CMS
 
 Validatie
   ✓ Lege plek geeft fouten voor code, titel, tekst, tijd en positie
@@ -67,6 +73,7 @@ Bezoekers-app (http://127.0.0.1:8099)
   ✓ API bevat 8 plekken in NL en EN
   ✓ API bevat de route van de boot
   ✓ API weigert POST (405)
+  ✓ Oud filmadres (media.php) werkt nog
   ✓ Film is bereikbaar
 
 CMS: inloggen en beveiliging
@@ -111,7 +118,7 @@ CMS: route, teksten en gebruikers
   ✓ Gebruiker verwijderen werkt
   ✓ Na uitloggen geen toegang meer
 
-69 van 69 tests geslaagd
+74 van 74 tests geslaagd
 ```
 
 ### Gevonden en opgeloste fouten
@@ -123,6 +130,7 @@ CMS: route, teksten en gebruikers
 | 3 | Handmatig, iPad staand (820×1180) | Hotspot 1 in de tijdlijn viel half buiten beeld. | Extra ruimte links en rechts van de tijdlijn. |
 | 4 | Handmatig | Hotspot 1b lag over de gracht, zodat het bootje erachter verdween. | Het punt is verplaatst naar de oever (Lijnmarkt). |
 | 5 | Handmatig, testdatabase | Lege regels in de welkomsttekst werden als `\n` getoond. | Het testscript zet `\n` om, net als MariaDB dat doet. |
+| 6 | Handmatig, 3 december | De film laadde niet meer en de app toonde "De film kan nu niet worden geladen. Vraag een medewerker om hulp." Bij het opruimen van de map `website.prototype` waren de film en de poster mee verwijderd. | De bestanden zijn teruggezet uit de git-geschiedenis en staan nu bij de website in `src/public/media`. Oude filmadressen (`media.php?file=…`, `/media/…`) worden automatisch omgezet; daar zijn 5 automatische tests voor bijgekomen. |
 
 ## 3. Handmatige testscenario's
 
@@ -148,6 +156,8 @@ CMS: route, teksten en gebruikers
 | H17 | De app op 3840×2160 (4K-digibord zonder schaling) | Alles is evenredig groter en ziet eruit als op Full HD; slepen op de kaart beweegt de kaart even ver als de vinger | ✓ Geslaagd |
 | H18 | *Zo ziet het er nu uit* en dan *Rondkijken in 3D* | Street View van de plek binnen de app; tikken in Google Maps opent geen nieuw tabblad | ✓ Geslaagd |
 | H19 | Lang vasthouden op tekst (aanraakscherm) | Er wordt geen tekst geselecteerd en er opent geen menu | ✓ Geslaagd (`user-select: none`, contextmenu uit op aanraakschermen) |
+| H20 | De film openen in de Docker-omgeving na het herstel (3 december) | De film laadt, zonder foutmelding | ✓ Geslaagd (de server levert de film als `video/mp4`, ook bij doorspoelen) |
+| H21 | De colofonknop rechtsboven | Een ronde knop met alleen het i-icoon, even hoog als de andere knoppen; een schermlezer leest "Colofon" (EN: "Credits") | ✓ Geslaagd in de HTML (knop met `aria-label`); het uiterlijk nog even op het digibord bekijken |
 
 ## 4. Toegankelijkheid
 
