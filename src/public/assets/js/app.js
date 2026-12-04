@@ -19,7 +19,7 @@
       help: 'Uitleg', colofon: 'Colofon', filmHeading: 'Film van de Oudegracht uit 1929',
       nowPassing: 'Je vaart nu langs', videoError: 'De film kan nu niet worden geladen. Vraag een medewerker om hulp.',
       prevStop: 'Vorige plek', nextStop: 'Volgende plek', back10: '10 seconden terug', fwd10: '10 seconden vooruit',
-      play: 'Afspelen', pause: 'Pauzeren', sound: 'Geluid aan of uit', volume: 'Volume', position: 'Positie in de film',
+      play: 'Afspelen', pause: 'Pauzeren', position: 'Positie in de film',
       mapHeading: 'Waar vaart de boot?', follow: 'Volg de boot', zoomIn: 'Inzoomen', zoomOut: 'Uitzoomen',
       zoomReset: 'Hele kaart tonen', mapHint: 'Tik op een nummer om erheen te varen',
       mapDesc: 'Kaart van de Oudegracht met de route van de boot en de plekken uit de film. Tik op een genummerd punt om daarheen te gaan.',
@@ -43,7 +43,7 @@
       help: 'Help', colofon: 'Credits', filmHeading: 'Film of the Oudegracht from 1929',
       nowPassing: 'You are now passing', videoError: 'The film cannot be loaded right now. Please ask a member of staff.',
       prevStop: 'Previous stop', nextStop: 'Next stop', back10: 'Back 10 seconds', fwd10: 'Forward 10 seconds',
-      play: 'Play', pause: 'Pause', sound: 'Sound on or off', volume: 'Volume', position: 'Position in the film',
+      play: 'Play', pause: 'Pause', position: 'Position in the film',
       mapHeading: 'Where is the boat?', follow: 'Follow the boat', zoomIn: 'Zoom in', zoomOut: 'Zoom out',
       zoomReset: 'Show whole map', mapHint: 'Tap a number to sail there',
       mapDesc: 'Map of the Oudegracht showing the route of the boat and the places in the film. Tap a numbered point to go there.',
@@ -123,8 +123,6 @@
   const video = $('#film');
   const btnPlay = $('#btn-play');
   const bigPlay = $('#big-play');
-  const btnMute = $('#btn-mute');
-  const volume = $('#volume');
   const scrubber = $('#scrubber');
   const progress = $('#timeline-progress');
   const markersEl = $('#timeline-markers');
@@ -283,25 +281,6 @@
     const next = locations.find((location) => location.time > video.currentTime + 0.5);
     if (next) goToLocation(next);
   });
-
-  /* Geluid */
-  function updateMute() {
-    const muted = video.muted || video.volume === 0;
-    btnMute.setAttribute('aria-pressed', String(muted));
-    btnMute.classList.toggle('is-muted', muted);
-  }
-  btnMute.addEventListener('click', () => {
-    video.muted = !video.muted;
-    // Geluid aanzetten terwijl het volume op 0 staat: dan een hoorbaar volume kiezen
-    if (!video.muted && video.volume === 0) { video.volume = 0.6; volume.value = '0.6'; }
-    updateMute();
-  });
-  volume.addEventListener('input', () => {
-    video.volume = parseFloat(volume.value);
-    video.muted = video.volume === 0;
-    updateMute();
-  });
-  video.volume = parseFloat(volume.value);
 
   /* Schuifbalk onder de film (waarde 0 tot 1000) */
   let scrubbing = false; // true zolang iemand de schuifbalk vasthoudt
@@ -682,7 +661,6 @@
     const onButton = tag === 'button';
     if (key === ' ' && !onButton) { event.preventDefault(); togglePlay(); }
     if (key === 'k') togglePlay();
-    if (key === 'm') btnMute.click();
     if (key === 'j' || (key === 'ArrowLeft' && !onButton)) seek(video.currentTime - 10);
     if (key === 'l' || (key === 'ArrowRight' && !onButton)) seek(video.currentTime + 10);
   });
@@ -699,7 +677,6 @@
     document.body.classList.add('is-attract');
     attractButton.hidden = false;
     video.muted = true; // zonder geluid mag de browser de film zelf starten
-    updateMute();
     setFollow(true);
     playVideo();
   }
@@ -711,7 +688,6 @@
     document.body.classList.remove('is-attract');
     attractButton.hidden = true;
     video.muted = false;
-    updateMute();
     openDialog('intro');
   }
   attractButton.addEventListener('click', stopAttract);
@@ -756,7 +732,6 @@
   setLang('nl');
   setCurrent(null);
   setDuration();
-  updateMute();
   updatePlayState();
   startAttract();
 })();

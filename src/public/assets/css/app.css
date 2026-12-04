@@ -187,16 +187,6 @@ svg { fill: currentColor; }
   background: #0d0b08;
 }
 
-.film-year {
-  position: absolute; top: 1rem; right: 1rem;
-  padding: .2rem .7rem;
-  background: rgba(20, 40, 90, .85);
-  color: var(--wit);
-  font-weight: 800; font-style: italic;
-  font-size: clamp(1rem, 1.4vw, 1.6rem);
-  border-radius: 2px;
-  pointer-events: none;
-}
 
 .big-play {
   position: absolute; inset: 0; margin: auto;
@@ -293,11 +283,7 @@ svg { fill: currentColor; }
 .ctrl-play svg { width: 38px; height: 38px; }
 .ctrl .i-pause, .is-playing .ctrl .i-play { display: none; }
 .is-playing .ctrl .i-pause { display: block; }
-.ctrl .i-muted, .ctrl.is-muted .i-sound { display: none; }
-.ctrl.is-muted .i-muted { display: block; }
-.ctrl-sep { width: 1px; height: 36px; background: rgba(255, 255, 255, .25); margin: 0 .3rem; }
 
-.volume input { width: clamp(80px, 8vw, 150px); accent-color: var(--hua-groenbeige); height: 48px; }
 
 .clock {
   margin-left: auto;
@@ -750,7 +736,6 @@ body { height: calc(100dvh / var(--screen-zoom)); }
   .pill-btn span { display: none; }
   .ctrl { width: 48px; height: 48px; }
   .ctrl-play { width: 58px; height: 58px; }
-  .ctrl-sep, .volume { display: none; }
   .marker { width: 32px; height: 32px; font-size: .7rem; }
   .intro-steps { flex-direction: column; align-items: stretch; }
 }

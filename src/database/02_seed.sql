@@ -189,7 +189,7 @@ INSERT INTO settings (setting_key, value) VALUES
 ('about_app_en', 'This web application was made for the exhibition ''Meet the Oudegracht'' (2027), celebrating 900 years of the Oudegracht. The 1929 film and all photos come from the collection of Het Utrechts Archief.'),
 ('makers', 'M & A Studio — studenten Webdevelopment'),
 ('contact', 'Het Utrechts Archief · Hamburgerstraat 28, Utrecht · hetutrechtsarchief.nl'),
-('film_credit', 'Filmopname Oudegracht, 1929 — collectie Het Utrechts Archief'),
+('film_credit', 'Filmopname Oudegracht — collectie Het Utrechts Archief'),
 ('video_url', 'media/oudegracht-film-v1.mp4'),
 ('video_poster', 'media/oudegracht-poster-v1.jpg'),
 ('idle_timeout', '180');

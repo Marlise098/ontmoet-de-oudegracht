@@ -50,7 +50,6 @@ $t = $content['texts'];
                    aria-describedby="film-credit">
                 <source src="<?= e($content['video']['src']) ?>" type="video/mp4">
             </video>
-            <span class="film-year" aria-hidden="true">1929</span>
             <button type="button" class="big-play" id="big-play" aria-label="Film afspelen">
                 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
             </button>
@@ -82,15 +81,6 @@ $t = $content['texts'];
             <button type="button" class="ctrl" id="btn-next" data-i18n-label="nextStop" aria-label="Volgende plek">
                 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
             </button>
-            <span class="ctrl-sep" aria-hidden="true"></span>
-            <button type="button" class="ctrl" id="btn-mute" aria-pressed="false" data-i18n-label="sound" aria-label="Geluid">
-                <svg class="i-sound" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06a9 9 0 0 0 0-17.54z"/></svg>
-                <svg class="i-muted" aria-hidden="true" viewBox="0 0 24 24"><path d="M16.5 12A4.5 4.5 0 0 0 14 7.97v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0 0 21 12a9 9 0 0 0-7-8.77v2.06A7 7 0 0 1 19 12zM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a9 9 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4 9.91 6.09 12 8.18V4z"/></svg>
-            </button>
-            <label class="volume">
-                <span class="visually-hidden" data-i18n="volume">Volume</span>
-                <input type="range" id="volume" min="0" max="1" step="0.05" value="0.8">
-            </label>
             <output class="clock" id="clock" aria-live="off">0:00 / 0:00</output>
         </div>
 
