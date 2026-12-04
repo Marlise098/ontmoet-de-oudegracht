@@ -438,7 +438,11 @@ svg { fill: currentColor; }
   overscroll-behavior: contain;
   padding: 1rem 1.2rem 1.2rem;
   border-top: 6px solid var(--hua-groenbeige);
+  scrollbar-color: var(--hua-paars) transparent;
 }
+.info-card::-webkit-scrollbar { width: 10px; }
+.info-card::-webkit-scrollbar-track { background: transparent; }
+.info-card::-webkit-scrollbar-thumb { background: var(--hua-paars); border-radius: 5px; }
 .info-card.is-updated { animation: card-in .35s ease-out; }
 .info-card.is-pointed { animation: card-point .8s ease-out; }
 @keyframes card-in { from { opacity: .3; transform: translateY(6px); } to { opacity: 1; transform: none; } }
